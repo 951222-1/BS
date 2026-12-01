@@ -26,11 +26,18 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(classify('AI for Pets', '寵物創意徵件'))
         self.assertFalse(classify('AI 日語創意行銷競賽', '網站推薦長照比賽'))
         self.assertFalse(classify('氫能教育競賽', 'AI智慧照護相關推薦'))
+        self.assertTrue(classify('2028 全國 AI 專題創新競賽', '歡迎各類 AI 應用提案'))
+        self.assertFalse(classify('2028 AI 新詩創意競賽', 'AI 生成詩詞'))
 
     def test_closed_or_unknown_not_presented_as_open(self):
         now = datetime(2026, 12, 2, tzinfo=timezone(timedelta(hours=8)))
         entries = build_entries([{'title':'AI智慧照護競賽','url':'https://x.test/a','text':'含五專一至三年級，報名截止115年12月1日23:59','source':'測試'}, {'title':'AI長照創新競賽','url':'https://x.test/b','text':'歡迎學生報名','source':'測試'}], now)
         self.assertEqual([e['status'] for e in entries], ['已截止', '期限待確認'])
+
+    def test_auto_discovery_does_not_claim_eligibility(self):
+        now=datetime(2026,12,1,tzinfo=timezone(timedelta(hours=8)))
+        item={'title':'AI 智慧照護競賽','url':'https://x.test/c','text':'五專一至三年級可參加，報名截止115年12月30日23:59','source':'自動擷取'}
+        self.assertEqual(build_entries([item],now)[0]['status'],'資格待確認')
 
 
 if __name__ == '__main__':

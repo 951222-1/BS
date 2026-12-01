@@ -94,8 +94,9 @@ def parse_deadline(text):
 def classify(title,text):
     if not CONTEST.search(title): return False
     # Listing detail pages embed unrelated recommendations: only the title can prove topicality.
-    if re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影|小論文',title,re.I): return False
-    return bool(CARE.search(title) and TECH.search(title+' '+text[:500]))
+    if re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影|小論文|行銷|氫能|新詩|圖文|出題|日語',title,re.I): return False
+    if CARE.search(title) and TECH.search(title+' '+text[:500]): return True
+    return bool(re.search(r'(?:全國|大專|校園).{0,16}(?:AI|人工智慧|智慧科技).{0,16}(?:專題|創意|創新|應用|挑戰)',title,re.I))
 
 def build_entries(candidates, now):
     entries=[]; seen=set()
@@ -104,7 +105,8 @@ def build_entries(candidates, now):
         if url in seen or not classify(c['title'],c.get('text','')): continue
         seen.add(url); text=c.get('text',''); deadline=parse_deadline(text)
         qualification=eligible(text)
-        status=('期限待確認' if not deadline else '已截止' if datetime.fromisoformat(deadline)<now else '資格待確認' if qualification in ('資格待確認','不適合','五專可參加（組別待確認）') else '可報名')
+        if qualification=='不適合': continue
+        status=('期限待確認' if not deadline else '已截止' if datetime.fromisoformat(deadline)<now else '資格待確認')
         entries.append({'title':c['title'], 'url':url, 'source':c['source'], 'deadline':deadline, 'eligibility':qualification, 'status':status, 'note':c.get('hint','依主辦單位簡章確認長照主題、組別與報名條件。')})
     return sorted(entries,key=lambda e:(e['status'] not in ('可報名','資格待確認'),e['deadline'] or '9999',e['title']))
 
