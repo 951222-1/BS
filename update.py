@@ -112,7 +112,7 @@ def eligible(text):
 
 def parse_deadline(text):
     # Only explicit submission/registration deadlines, not award or event dates.
-    special=re.search(r'報名日期.{0,20}?開放報名至\s*(\d{3,4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([^)]*\))?\s*(\d{1,2}):?(\d{2})\s*(am|pm)',text,re.I|re.S)
+    special=re.search(r'報名日期.{0,80}?開放報名至\s*(\d{3,4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([^)]*\))?\s*(\d{1,2}):?(\d{2})\s*(am|pm)',text,re.I|re.S)
     if special:
         y,mo,d,h,minute,period=special.groups(); hour=int(h)%12+(12 if period.lower()=='pm' else 0)
         return datetime(int(y)+(1911 if int(y)<1911 else 0),int(mo),int(d),hour,int(minute),tzinfo=TZ).isoformat()
