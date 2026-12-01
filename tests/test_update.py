@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone, timedelta
 
-from update import eligible, extract_competitions, parse_deadline, classify, build_entries, extract_source_links
+from update import eligible, extract_competitions, parse_deadline, classify, build_entries, extract_source_links, dedupe_entries
 
 
 class UpdateTests(unittest.TestCase):
@@ -28,6 +28,7 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(classify('氫能教育競賽', 'AI智慧照護相關推薦'))
         self.assertTrue(classify('2028 全國 AI 專題創新競賽', '歡迎各類 AI 應用提案'))
         self.assertFalse(classify('2028 AI 新詩創意競賽', 'AI 生成詩詞'))
+        self.assertTrue(classify('【InnoServe競賽須知公告】2027第32屆大專校院資訊應用服務創新競賽', '智慧照護組開放報名'))
 
     def test_closed_or_unknown_not_presented_as_open(self):
         now = datetime(2026, 12, 2, tzinfo=timezone(timedelta(hours=8)))
@@ -50,6 +51,11 @@ class UpdateTests(unittest.TestCase):
     def test_organizer_only_deadline_formats(self):
         self.assertEqual(parse_deadline('報名截止：115年10月5日（星期一）中午12時'), '2026-10-05T12:00:00+08:00')
         self.assertEqual(parse_deadline('報名日期(線上)：115年8月3日開放報名至115年10月5日(一)4:00pm截止'), '2026-10-05T16:00:00+08:00')
+
+    def test_same_contest_announcement_keeps_registration_page(self):
+        old={'title':'2026全國智慧健康照護創新創業競賽活動簡章與相關訊息','url':'https://school.test/a','source':'臺南護專'}
+        sign_up={'title':'2026全國智慧健康照護創新創業競賽開放報名','url':'https://school.test/b','source':'臺南護專'}
+        self.assertEqual(dedupe_entries([old,sign_up]),[sign_up])
 
 
 if __name__ == '__main__':

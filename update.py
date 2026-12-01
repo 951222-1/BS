@@ -135,6 +135,7 @@ def classify(title,text):
     if not CONTEST.search(title): return False
     # Listing detail pages embed unrelated recommendations: only the title can prove topicality.
     if re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影|小論文|行銷|氫能|新詩|圖文|出題|日語',title,re.I): return False
+    if '資訊應用服務創新競賽' in title: return True
     if CARE.search(title) and TECH.search(title+' '+text[:500]): return True
     return bool(re.search(r'(?:全國|大專|校園).{0,16}(?:AI|人工智慧|智慧科技).{0,16}(?:專題|創意|創新|應用|挑戰)',title,re.I))
 
@@ -149,6 +150,18 @@ def build_entries(candidates, now):
         status=('期限待確認' if not deadline else '已截止' if datetime.fromisoformat(deadline)<now else '資格待確認')
         entries.append({'title':c['title'], 'url':url, 'source':c['source'], 'deadline':deadline, 'eligibility':qualification, 'status':status, 'note':c.get('hint','依主辦單位簡章確認長照主題、組別與報名條件。')})
     return sorted(entries,key=lambda e:(e['status'] not in ('可報名','資格待確認'),e['deadline'] or '9999',e['title']))
+
+def dedupe_entries(entries):
+    """Collapse multiple announcements for the same edition; curated records win."""
+    result={}
+    for entry in entries:
+        title=re.sub(r'[\s【】「」_~｜]', '', entry['title'])
+        match=re.search(r'20\d{2}.{0,55}?(?:競賽|大賽|挑戰賽)',title)
+        key=match.group(0) if match else entry['url']
+        previous=result.get(key)
+        if previous is None or ('開放報名' in entry['title'] and '開放報名' not in previous['title'] and previous['source']==entry['source']):
+            result[key]=entry
+    return list(result.values())
 
 def discover():
     candidates=[]; health={}; seen=set()
@@ -179,7 +192,7 @@ def main():
     curated=json.loads((ROOT/'curated.json').read_text(encoding='utf-8'))
     curated_titles={item['title'].replace(' ','') for item in curated}
     entries=[e for e in entries if e['title'].replace(' ','') not in curated_titles]
-    entries=curated+entries
+    entries=dedupe_entries(curated+entries)
     # Fail closed: don't overwrite a previously useful index on complete source failure.
     if not any(v.get('checked',0) for v in health.values() if isinstance(v,dict)) and not entries:
         print('No reachable source; preserving previous data',file=sys.stderr); return 1
