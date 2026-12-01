@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone, timedelta
 
-from update import eligible, extract_competitions, parse_deadline, classify, build_entries
+from update import eligible, extract_competitions, parse_deadline, classify, build_entries, extract_source_links
 
 
 class UpdateTests(unittest.TestCase):
@@ -38,6 +38,18 @@ class UpdateTests(unittest.TestCase):
         now=datetime(2026,12,1,tzinfo=timezone(timedelta(hours=8)))
         item={'title':'AI 智慧照護競賽','url':'https://x.test/c','text':'五專一至三年級可參加，報名截止115年12月30日23:59','source':'自動擷取'}
         self.assertEqual(build_entries([item],now)[0]['status'],'資格待確認')
+
+    def test_organizer_news_table_uses_row_title_not_read_more(self):
+        html='<table><tr><td>【報名開始】2027 資訊應用服務創新競賽</td><td>2027/01/01</td><td><a href="/News/Details/99">閱讀更多</a></td></tr><tr><td>【得獎名單】2026 智慧照護競賽</td><td><a href="/News/Details/88">閱讀更多</a></td></tr></table>'
+        self.assertEqual(extract_source_links('資服競賽',html,'https://innoserve.tca.org.tw/News'), [('【報名開始】2027 資訊應用服務創新競賽','https://innoserve.tca.org.tw/News/Details/99')])
+
+    def test_school_announcements_ignore_results(self):
+        html='<a href="/Front/3000/3500/News.aspx?Sn=1">2027智慧健康照護競賽開放報名</a><a href="/Front/3000/3500/News.aspx?Sn=2">2027智慧健康照護競賽決賽結果</a>'
+        self.assertEqual(extract_source_links('臺南護專',html,'https://rd.ntin.edu.tw/'), [('2027智慧健康照護競賽開放報名','https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?Sn=1')])
+
+    def test_organizer_only_deadline_formats(self):
+        self.assertEqual(parse_deadline('報名截止：115年10月5日（星期一）中午12時'), '2026-10-05T12:00:00+08:00')
+        self.assertEqual(parse_deadline('報名日期(線上)：115年8月3日開放報名至115年10月5日(一)4:00pm截止'), '2026-10-05T16:00:00+08:00')
 
 
 if __name__ == '__main__':

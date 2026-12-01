@@ -17,6 +17,9 @@ SOURCES = {
     '獎金獵人': ['https://bhuntr.com/tw/competitions?keyword=' + quote(q) for q in ('AI', '照護', '醫療', '高齡')],
     '數位發展部': ['https://moda.gov.tw/ADI/news/events/772', 'https://moda.gov.tw/ADI/news/bulletin-board/953'],
     '資策會': ['https://www.iii.org.tw/zh-TW/news/events-and-classes', 'https://www.iii.org.tw/zh-TW/news/newsroom'],
+    '臺南護專': ['https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU='],
+    '資服競賽': ['https://innoserve.tca.org.tw/News', 'https://innoserve.tca.org.tw/News?page=2'],
+    '中華資訊與科技教育學會': ['https://www.cacet.org/news-zh/recent-events-zh'],
 }
 SEEDS = [
     {'title':'2026 全國 AI 專題創意競賽', 'url':'https://phpweb4.nutn.edu.tw/ilt/wordpress/?page_id=4308', 'source':'主辦單位・臺南大學', 'hint':'可將智慧長照科技專題作為作品；五專一至三年級參加高中職組。'},
@@ -43,6 +46,36 @@ class Links(HTMLParser):
 
 def parsed(html):
     p=Links(); p.feed(html); return p
+
+class NewsRows(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.rows=[]; self.active=False; self.text=[]; self.href=None; self.cell=0; self.in_cell=False
+    def handle_starttag(self,tag,attrs):
+        if tag=='tr': self.active=True; self.text=[]; self.href=None; self.cell=0
+        if tag=='td' and self.active: self.cell+=1; self.in_cell=True
+        if self.active and tag=='a': self.href=dict(attrs).get('href')
+    def handle_data(self,data):
+        if self.active and self.in_cell and self.cell==1: self.text.append(data)
+    def handle_endtag(self,tag):
+        if tag=='td': self.in_cell=False
+        if tag=='tr' and self.active:
+            self.rows.append((' '.join(' '.join(self.text).split()),self.href)); self.active=False
+
+def extract_source_links(name,html,base):
+    if name=='資服競賽':
+        rows=NewsRows(); rows.feed(html); links=rows.rows
+    elif name=='獎金獵人': return extract_competitions(html,base)
+    else: links=parsed(html).links
+    result=[]; seen=set()
+    for title,href in links:
+        if not title or not href or not CONTEST.search(title): continue
+        if re.search(r'得獎|獲獎|結果|決賽|入圍|頒獎|複賽|成果|名單|工作坊|觀賽|報導|研討會',title): continue
+        if name in ('資服競賽','臺南護專') and not re.search(r'報名|徵件|須知|簡章|公告事項',title): continue
+        if not (CARE.search(title) or TECH.search(title)): continue
+        url=urljoin(base,href).split('#')[0]
+        if urlparse(url).netloc!=urlparse(base).netloc or url in seen: continue
+        seen.add(url); result.append((title,url))
+    return result
 
 def fetch(url):
     req=Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; StudentCareContestTracker/1.0)'})
@@ -79,6 +112,13 @@ def eligible(text):
 
 def parse_deadline(text):
     # Only explicit submission/registration deadlines, not award or event dates.
+    special=re.search(r'報名日期.{0,20}?開放報名至\s*(\d{3,4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([^)]*\))?\s*(\d{1,2}):?(\d{2})\s*(am|pm)',text,re.I|re.S)
+    if special:
+        y,mo,d,h,minute,period=special.groups(); hour=int(h)%12+(12 if period.lower()=='pm' else 0)
+        return datetime(int(y)+(1911 if int(y)<1911 else 0),int(mo),int(d),hour,int(minute),tzinfo=TZ).isoformat()
+    midday=re.search(r'報名截止[：:\s]*(\d{3,4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:（[^）]*）)?\s*中午\s*(\d{1,2})\s*時',text)
+    if midday:
+        y,mo,d,h=map(int,midday.groups()); return datetime(y+(1911 if y<1911 else 0),mo,d,h,0,tzinfo=TZ).isoformat()
     for pattern in (r'報名截止日期[^\d]{0,15}至\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([^)]*\))?\s*下午\s*(\d{1,2}):?(\d{2})',
                     r'(?:報名截止(?:時間|日期|日)?|徵件(?:截止|至)|投稿(?:截止|期限)|報名期間.{0,30}?至)\s*[：:為]?\s*(?:民國)?\s*(\d{3,4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})\s*日?\s*(?:\(.*?\))?\s*(?:(?:下午|上午)?\s*(\d{1,2})\s*[時:]\s*(\d{1,2}))?',
                     r'徵件期間\s*\d{4}-\d\d-\d\d\s+\d\d:\d\d\s+至\s+(\d{4})-(\d\d)-(\d\d)\s+(\d\d):(\d\d)'):
@@ -123,7 +163,7 @@ def discover():
             try:
                 html=render_js(url) if name in ('獎金獵人','資策會') and os.environ.get('USE_BROWSER')=='1' else fetch(url)
                 health[name]['checked']+=1; p=parsed(html)
-                links=extract_competitions(html,url) if name=='獎金獵人' else [(t,urljoin(url,h)) for t,h in p.links if CONTEST.search(t) and (CARE.search(t) or TECH.search(t)) and urlparse(urljoin(url,h)).netloc==urlparse(url).netloc]
+                links=extract_source_links(name,html,url)
                 for title,link in links[:25]:
                     if link in seen or not CONTEST.search(title) or not (CARE.search(title) or TECH.search(title)): continue
                     seen.add(link); health[name]['candidates']+=1
