@@ -52,6 +52,8 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(parse_deadline('報名截止：115年10月5日（星期一）中午12時'), '2026-10-05T12:00:00+08:00')
         self.assertEqual(parse_deadline('報名日期(線上)：115年8月3日開放報名至115年10月5日(一)4:00pm截止'), '2026-10-05T16:00:00+08:00')
         self.assertEqual(parse_deadline('報名日期(線上)：115年8月3日(一)9:00am開放報名至115年10月5日(一)4:00pm截止，請於截止日下午3時59分59秒前完成報名。'), '2026-10-05T16:00:00+08:00')
+        self.assertEqual(parse_deadline('報名日期 ( 線上 ) ： 115 年 8 月 3 日 ( 一 )9:00am 開放報名至 115 年 10 月 5 日 ( 一 )4:00pm 截止'), '2026-10-05T16:00:00+08:00')
+        self.assertEqual(parse_deadline('報名截止：2026年10月5日（一）中午12:00'), '2026-10-05T12:00:00+08:00')
 
     def test_same_contest_announcement_keeps_registration_page(self):
         old={'title':'2026全國智慧健康照護創新創業競賽活動簡章與相關訊息','url':'https://school.test/a','source':'臺南護專'}

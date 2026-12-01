@@ -112,13 +112,13 @@ def eligible(text):
 
 def parse_deadline(text):
     # Only explicit submission/registration deadlines, not award or event dates.
-    special=re.search(r'報名日期.{0,80}?開放報名至\s*(\d{3,4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([^)]*\))?\s*(\d{1,2}):?(\d{2})\s*(am|pm)',text,re.I|re.S)
+    special=re.search(r'報名日期.{0,80}?開放報名至\s*(\d{3,4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:\([^)]*\))?\s*(\d{1,2}):?(\d{2})\s*(am|pm)',text,re.I|re.S)
     if special:
         y,mo,d,h,minute,period=special.groups(); hour=int(h)%12+(12 if period.lower()=='pm' else 0)
         return datetime(int(y)+(1911 if int(y)<1911 else 0),int(mo),int(d),hour,int(minute),tzinfo=TZ).isoformat()
-    midday=re.search(r'報名截止[：:\s]*(\d{3,4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:（[^）]*）)?\s*中午\s*(\d{1,2})\s*時',text)
+    midday=re.search(r'報名截止[：:\s]*(\d{3,4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:[（(][^）)]*[）)])?\s*中午\s*(\d{1,2})\s*(?:時|:(\d{2}))',text)
     if midday:
-        y,mo,d,h=map(int,midday.groups()); return datetime(y+(1911 if y<1911 else 0),mo,d,h,0,tzinfo=TZ).isoformat()
+        y,mo,d,h,minute=midday.groups(); y=int(y); return datetime(y+(1911 if y<1911 else 0),int(mo),int(d),int(h),int(minute or 0),tzinfo=TZ).isoformat()
     for pattern in (r'報名截止日期[^\d]{0,15}至\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([^)]*\))?\s*下午\s*(\d{1,2}):?(\d{2})',
                     r'(?:報名截止(?:時間|日期|日)?|徵件(?:截止|至)|投稿(?:截止|期限)|報名期間.{0,30}?至)\s*[：:為]?\s*(?:民國)?\s*(\d{3,4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})\s*日?\s*(?:\(.*?\))?\s*(?:(?:下午|上午)?\s*(\d{1,2})\s*[時:]\s*(\d{1,2}))?',
                     r'徵件期間\s*\d{4}-\d\d-\d\d\s+\d\d:\d\d\s+至\s+(\d{4})-(\d\d)-(\d\d)\s+(\d\d):(\d\d)'):
