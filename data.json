@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T23:10:32+08:00",
+  "updated_at": "2026-12-01T23:15:33+08:00",
   "frequency": "每月 1 日（台灣時間 08:00）",
   "entries": [
     {
@@ -21,21 +21,21 @@
       "note": "人工智慧應用、機器人創作可用智慧照護題目；報名費 NT$800，請先向主辦單位確認五專年級與組別。"
     },
     {
-      "title": "2026全國智慧健康照護創新創業競賽活動簡章與相關訊息",
-      "url": "https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU=&Sn=2400",
-      "source": "臺南護專",
-      "deadline": "2026-10-05T12:00:00+08:00",
-      "eligibility": "資格待確認",
-      "status": "已截止",
-      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
-    },
-    {
       "title": "2026全國智慧健康照護創新創業競賽開放報名~報名時間延長至 2026/10/5~",
       "url": "https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU=&Sn=2405",
       "source": "臺南護專",
       "deadline": "2026-10-05T23:59:00+08:00",
       "eligibility": "資格待確認",
       "status": "已截止",
+      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
+    },
+    {
+      "title": "【InnoServe競賽須知公告】2026第31屆大專校院資訊應用服務創新競賽須知公告囉！",
+      "url": "https://innoserve.tca.org.tw/News/Details/23",
+      "source": "資服競賽",
+      "deadline": null,
+      "eligibility": "資格待確認",
+      "status": "期限待確認",
       "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
     }
   ],
