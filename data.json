@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T22:55:40+08:00",
+  "updated_at": "2026-12-01T23:10:32+08:00",
   "frequency": "每月 1 日（台灣時間 08:00）",
   "entries": [
     {
@@ -19,6 +19,24 @@
       "eligibility": "資格待確認（官網未明列五專歸屬組別）",
       "status": "資格待確認",
       "note": "人工智慧應用、機器人創作可用智慧照護題目；報名費 NT$800，請先向主辦單位確認五專年級與組別。"
+    },
+    {
+      "title": "2026全國智慧健康照護創新創業競賽活動簡章與相關訊息",
+      "url": "https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU=&Sn=2400",
+      "source": "臺南護專",
+      "deadline": "2026-10-05T12:00:00+08:00",
+      "eligibility": "資格待確認",
+      "status": "已截止",
+      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
+    },
+    {
+      "title": "2026全國智慧健康照護創新創業競賽開放報名~報名時間延長至 2026/10/5~",
+      "url": "https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU=&Sn=2405",
+      "source": "臺南護專",
+      "deadline": "2026-10-05T23:59:00+08:00",
+      "eligibility": "資格待確認",
+      "status": "已截止",
+      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
     }
   ],
   "sources": {
@@ -30,7 +48,7 @@
     "數位發展部": {
       "checked": 2,
       "failed": [],
-      "candidates": 1
+      "candidates": 0
     },
     "資策會": {
       "checked": 1,
@@ -41,6 +59,21 @@
         }
       ],
       "candidates": 0
+    },
+    "臺南護專": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 2
+    },
+    "資服競賽": {
+      "checked": 2,
+      "failed": [],
+      "candidates": 2
+    },
+    "中華資訊與科技教育學會": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 6
     }
   }
 }
