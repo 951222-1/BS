@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-12-01T22:43:20+08:00",
+  "frequency": "每月 1 日（台灣時間 08:00）",
+  "entries": [
+    {
+      "title": "2026 全國 AI 專題創意競賽",
+      "url": "https://phpweb4.nutn.edu.tw/ilt/wordpress/?page_id=4308",
+      "source": "國立臺南大學・主辦官網",
+      "deadline": "2026-12-01T23:59:00+08:00",
+      "eligibility": "五專一至三年級；四、五年級請向主辦方確認組別",
+      "status": "可報名",
+      "note": "AI 類專題可提出智慧照護應用；高中職組明列五專一至三年級。請核對組隊和指導老師規定。"
+    },
+    {
+      "title": "2027 全國創意與智慧科技競賽暨 AI 協作挑戰賽",
+      "url": "https://www.cacet.org/web/2027creation/",
+      "source": "中華資訊與科技教育學會・主辦官網",
+      "deadline": "2027-03-11T17:00:00+08:00",
+      "eligibility": "資格待確認（官網未明列五專歸屬組別）",
+      "status": "資格待確認",
+      "note": "人工智慧應用、機器人創作可用智慧照護題目；報名費 NT$800，請先向主辦單位確認五專年級與組別。"
+    }
+  ],
+  "sources": {
+    "主辦單位・臺南大學": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1082)>",
+    "獎金獵人": {
+      "checked": 4,
+      "failed": [],
+      "candidates": 0
+    },
+    "數位發展部": {
+      "checked": 0,
+      "failed": [
+        {
+          "url": "https://moda.gov.tw/ADI/news/events/772",
+          "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1082)>"
+        },
+        {
+          "url": "https://moda.gov.tw/ADI/news/bulletin-board/953",
+          "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1082)>"
+        }
+      ],
+      "candidates": 0
+    },
+    "資策會": {
+      "checked": 2,
+      "failed": [],
+      "candidates": 0
+    }
+  }
+}
