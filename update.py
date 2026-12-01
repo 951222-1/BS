@@ -93,9 +93,9 @@ def parse_deadline(text):
 
 def classify(title,text):
     if not CONTEST.search(title): return False
-    if CARE.search(title+' '+text[:3000]) and TECH.search(title+' '+text[:3000]): return True
-    # Broad student-friendly AI/robotics competition: a care-technology proposal could qualify.
-    return bool(re.search(r'AI|人工智慧|機器人|智慧科技',title,re.I) and not re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影',title,re.I))
+    # Listing detail pages embed unrelated recommendations: only the title can prove topicality.
+    if re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影|小論文',title,re.I): return False
+    return bool(CARE.search(title) and TECH.search(title+' '+text[:500]))
 
 def build_entries(candidates, now):
     entries=[]; seen=set()

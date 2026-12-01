@@ -24,6 +24,8 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(classify('長照影音徵件', '拍片紀錄照護故事'))
         self.assertTrue(classify('AI智慧照護創新競賽', '居家照護系統'))
         self.assertFalse(classify('AI for Pets', '寵物創意徵件'))
+        self.assertFalse(classify('AI 日語創意行銷競賽', '網站推薦長照比賽'))
+        self.assertFalse(classify('氫能教育競賽', 'AI智慧照護相關推薦'))
 
     def test_closed_or_unknown_not_presented_as_open(self):
         now = datetime(2026, 12, 2, tzinfo=timezone(timedelta(hours=8)))
