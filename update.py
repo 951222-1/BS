@@ -152,6 +152,11 @@ def build_entries(candidates, now):
         url=c['url']
         if url in seen or not classify(c['title'],c.get('text','')): continue
         seen.add(url); text=c.get('text',''); deadline=parse_deadline(text)
+        if deadline is None:
+            year=re.search(r'20\d{2}',c['title'])
+            if year is None or int(year.group())<now.year: continue
+            short_date=re.search(r'徵件至\s*(\d{1,2})/(\d{1,2})\s*止',c['title'])
+            if short_date and (int(year.group()),int(short_date[1]),int(short_date[2]))<(now.year,now.month,now.day): continue
         qualification=eligible(text)
         if qualification=='不適合': continue
         status=('期限待確認' if not deadline else '已截止' if datetime.fromisoformat(deadline)<now else '資格待確認')

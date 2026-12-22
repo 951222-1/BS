@@ -33,13 +33,20 @@ class UpdateTests(unittest.TestCase):
 
     def test_closed_or_unknown_not_presented_as_open(self):
         now = datetime(2026, 12, 2, tzinfo=timezone(timedelta(hours=8)))
-        entries = build_entries([{'title':'AI智慧照護競賽','url':'https://x.test/a','text':'含五專一至三年級，報名截止115年12月1日23:59','source':'測試'}, {'title':'AI長照創新競賽','url':'https://x.test/b','text':'歡迎學生報名','source':'測試'}], now)
+        entries = build_entries([{'title':'AI智慧照護競賽','url':'https://x.test/a','text':'含五專一至三年級，報名截止115年12月1日23:59','source':'測試'}, {'title':'2027 AI長照創新競賽','url':'https://x.test/b','text':'歡迎學生報名','source':'測試'}], now)
         self.assertEqual([e['status'] for e in entries], ['已截止', '期限待確認'])
 
     def test_auto_discovery_does_not_claim_eligibility(self):
         now=datetime(2026,12,1,tzinfo=timezone(timedelta(hours=8)))
         item={'title':'AI 智慧照護競賽','url':'https://x.test/c','text':'五專一至三年級可參加，報名截止115年12月30日23:59','source':'自動擷取'}
         self.assertEqual(build_entries([item],now)[0]['status'],'資格待確認')
+
+    def test_undated_old_or_generic_posts_are_not_active_candidates(self):
+        now=datetime(2027,1,2,tzinfo=timezone(timedelta(hours=8)))
+        candidates=[{'title':'智策AI：2026資策會AI創新實戰大賽','url':'https://x.test/old','text':'過去活動','source':'資策會'}, {'title':'智慧創新大賞 Best AI Awards','url':'https://x.test/generic','text':'首頁','source':'經濟部'}, {'title':'2027智慧照護黑客松','url':'https://x.test/future','text':'報名資訊待公告','source':'測試'}]
+        self.assertEqual([e['title'] for e in build_entries(candidates,now)],['2027智慧照護黑客松'])
+        dec=datetime(2026,12,22,tzinfo=timezone(timedelta(hours=8)))
+        self.assertEqual(build_entries([{'title':'智策AI：2026資策會AI創新實戰大賽徵件至10/11止','url':'https://x.test/old','text':'未載明截止','source':'資策會'}],dec),[])
 
     def test_organizer_news_table_uses_row_title_not_read_more(self):
         html='<table><tr><td>【報名開始】2027 資訊應用服務創新競賽</td><td>2027/01/01</td><td><a href="/News/Details/99">閱讀更多</a></td></tr><tr><td>【得獎名單】2026 智慧照護競賽</td><td><a href="/News/Details/88">閱讀更多</a></td></tr></table>'
