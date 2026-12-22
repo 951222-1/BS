@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone, timedelta
 
-from update import eligible, extract_competitions, parse_deadline, classify, build_entries, extract_source_links, dedupe_entries
+from update import eligible, extract_competitions, parse_deadline, classify, build_entries, extract_source_links, dedupe_entries, SOURCES
 
 
 class UpdateTests(unittest.TestCase):
@@ -18,6 +18,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(eligible('高中職（含五專一至三年級）'), '五專一至三年級')
         self.assertEqual(eligible('大專校院（含五專四至五年級）'), '五專四至五年級')
         self.assertEqual(eligible('參賽企業須繳費'), '不適合')
+        self.assertEqual(eligible('學生組：專科四年級以上可報名；企業組：需具公司登記'), '五專四至五年級')
         self.assertEqual(eligible('歡迎學生報名'), '資格待確認')
 
     def test_only_relevant_technology_competitions(self):
@@ -59,6 +60,24 @@ class UpdateTests(unittest.TestCase):
         old={'title':'2026全國智慧健康照護創新創業競賽活動簡章與相關訊息','url':'https://school.test/a','source':'臺南護專'}
         sign_up={'title':'2026全國智慧健康照護創新創業競賽開放報名','url':'https://school.test/b','source':'臺南護專'}
         self.assertEqual(dedupe_entries([old,sign_up]),[sign_up])
+
+    def test_curated_hackathon_and_award_dedupe_secondary_posts(self):
+        primary={'title':'HSIL Hackathon 2027 臺灣站・健康與醫療系統創新黑客松','url':'https://host.test/'}
+        secondary={'title':'HSIL Hackathon 2027 臺灣站 健康與醫療系統創新黑客松','url':'https://aggregator.test/'}
+        self.assertEqual(dedupe_entries([primary,secondary]),[primary])
+
+    def test_moea_award_and_hackathon_discovery(self):
+        self.assertIn('經濟部產業技術司', SOURCES)
+        self.assertIn('資策會數轉院', SOURCES)
+        self.assertIn('資策會 iEvents', SOURCES)
+        self.assertIn('總統盃黑客松', SOURCES)
+        self.assertTrue(classify('2027智慧創新大賞', 'AI應用類與學生組'))
+        self.assertTrue(classify('HSIL Hackathon 2027 健康醫療黑客松', '運用 AI 改善照護'))
+        self.assertFalse(classify('2026總統盃黑客松：智慧農業', '農業韌性與災害'))
+
+    def test_official_source_listing_filters_non_contests(self):
+        html='<a href="/Mns/doit/news/News.aspx?news_id=1">2027智慧創新大賞徵件中</a><a href="/Mns/doit/news/News.aspx?news_id=2">2027智慧創新大賞得獎名單</a>'
+        self.assertEqual(extract_source_links('經濟部產業技術司',html,'https://www.moea.gov.tw/Mns/doit/news/News.aspx'),[('2027智慧創新大賞徵件中','https://www.moea.gov.tw/Mns/doit/news/News.aspx?news_id=1')])
 
 
 if __name__ == '__main__':

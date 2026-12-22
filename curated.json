@@ -16,5 +16,24 @@
     "eligibility": "資格待確認（官網未明列五專歸屬組別）",
     "status": "資格待確認",
     "note": "人工智慧應用、機器人創作可用智慧照護題目；報名費 NT$800，請先向主辦單位確認五專年級與組別。"
+  },
+  {
+    "title": "2027 智慧創新大賞（Best AI Awards）",
+    "url": "https://bestaiawards.tca.org.tw/index.php?act=article&code=detail&ids=167",
+    "source": "經濟部產業技術司・主辦官網",
+    "deadline": "2027-03-11T16:00:00+08:00",
+    "eligibility": "僅專四、專五可報學生組；專一至專三不符合",
+    "status": "資格待確認",
+    "note": "AI 應用類可提智慧照護題目。官網明定學生組須專科四年級以上；若你是專一至專三，這場不適合。"
+  },
+  {
+    "title": "HSIL Hackathon 2027 臺灣站・健康與醫療系統創新黑客松",
+    "url": "https://www.hsilhackathontaiwan.com/",
+    "source": "臺大 HEAL・主辦官網",
+    "deadline": null,
+    "deadline_date_only": "2027-03-07",
+    "eligibility": "年滿 15 歲可報；未滿 18 歲需監護人同意",
+    "status": "資格待確認",
+    "note": "AI 解決健康／醫療問題，適合智慧照護題目；免費。官網僅公布 3/7 截止日期，未標明時刻，請提早申請。"
   }
 ]

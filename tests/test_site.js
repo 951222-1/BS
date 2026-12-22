@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const page = fs.readFileSync('index.html', 'utf8');
+const state = page.match(/function state\(e\)\{.*?(?=function node)/s)?.[0];
+const dateText = page.match(/function dateText\(e\)\{.*?(?=function render)/s)?.[0];
+assert.ok(state && dateText, 'site exposes deadline display helpers');
+const context = {now: () => new Date('2027-03-07T12:00:00+08:00').getTime(), Intl, Date};
+vm.createContext(context);
+vm.runInContext(state + dateText, context);
+const dated = {deadline: null, deadline_date_only: '2027-03-07', status: '資格待確認'};
+assert.equal(context.state(dated), '資格待確認');
+assert.match(context.dateText(dated), /2027.03.07.*時間未公告/);
+context.now = () => new Date('2027-03-08T00:01:00+08:00').getTime();
+assert.equal(context.state(dated), '已截止');
+console.log('Date-only deadlines passed');

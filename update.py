@@ -14,12 +14,17 @@ from urllib.request import Request, urlopen
 TZ = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
 SOURCES = {
-    '獎金獵人': ['https://bhuntr.com/tw/competitions?keyword=' + quote(q) for q in ('AI', '照護', '醫療', '高齡')],
+    '獎金獵人': ['https://bhuntr.com/tw/competitions?keyword=' + quote(q) for q in ('AI', '照護', '醫療', '高齡', '黑客松', '健康')],
     '數位發展部': ['https://moda.gov.tw/ADI/news/events/772', 'https://moda.gov.tw/ADI/news/bulletin-board/953'],
     '資策會': ['https://www.iii.org.tw/zh-TW/news/events-and-classes', 'https://www.iii.org.tw/zh-TW/news/newsroom'],
     '臺南護專': ['https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU='],
     '資服競賽': ['https://innoserve.tca.org.tw/News', 'https://innoserve.tca.org.tw/News?page=2'],
     '中華資訊與科技教育學會': ['https://www.cacet.org/news-zh/recent-events-zh'],
+    '經濟部產業技術司': ['https://www.moea.gov.tw/Mns/doit/news/News.aspx?kind=1&menu_id=13419'],
+    '經濟部智慧創新大賞': ['https://bestaiawards.tca.org.tw/index.php?act=article&code=list&ids=2'],
+    '資策會數轉院': ['https://ideas-dtri.iii.org.tw/category/%E6%B4%BB%E5%8B%95%E8%B3%87%E8%A8%8A/'],
+    '資策會 iEvents': ['https://ievents.iii.org.tw/EventList.aspx'],
+    '總統盃黑客松': ['https://presidential-hackathon.taiwan.gov.tw/news'],
 }
 SEEDS = [
     {'title':'2026 全國 AI 專題創意競賽', 'url':'https://phpweb4.nutn.edu.tw/ilt/wordpress/?page_id=4308', 'source':'主辦單位・臺南大學', 'hint':'可將智慧長照科技專題作為作品；五專一至三年級參加高中職組。'},
@@ -27,7 +32,7 @@ SEEDS = [
 ]
 CARE = re.compile(r'長照|照護|高齡|銀髮|樂齡|健康|醫療|復健|輔具|居家照顧')
 TECH = re.compile(r'AI|人工智慧|智慧|科技|數位|程式|機器人|IoT|物聯網|資訊|創新', re.I)
-CONTEST = re.compile(r'競賽|比賽|大賽|創新獎|徵選|挑戰賽|創意賽')
+CONTEST = re.compile(r'競賽|比賽|大賽|大賞|黑客松|Hackathon|創新獎|徵選|挑戰賽|創意賽',re.I)
 
 class Links(HTMLParser):
     def __init__(self):
@@ -69,7 +74,7 @@ def extract_source_links(name,html,base):
     result=[]; seen=set()
     for title,href in links:
         if not title or not href or not CONTEST.search(title): continue
-        if re.search(r'得獎|獲獎|結果|決賽|入圍|頒獎|複賽|成果|名單|工作坊|觀賽|報導|研討會',title): continue
+        if re.search(r'得獎|獲獎|結果|決賽|入圍|頒獎|複賽|成果|名單|工作坊|觀賽|報導|研討會|說明會|課程|培訓',title): continue
         if name in ('資服競賽','臺南護專') and not re.search(r'報名|徵件|須知|簡章|公告事項',title): continue
         if not (CARE.search(title) or TECH.search(title)): continue
         url=urljoin(base,href).split('#')[0]
@@ -104,10 +109,11 @@ def extract_competitions(html, base):
     return result
 
 def eligible(text):
-    if re.search(r'參賽企業|限企業|公司法人|需具公司登記',text): return '不適合'
     if re.search(r'五專.{0,6}一.{0,4}三年級|五專[1-3]年級',text): return '五專一至三年級'
-    if re.search(r'五專.{0,6}四.{0,4}五年級|五專[4-5]年級',text): return '五專四至五年級'
+    if re.search(r'五專.{0,6}四.{0,4}五年級|五專[4-5]年級|專科四年級以上',text): return '五專四至五年級'
     if re.search(r'五專|專科生',text): return '五專可參加（組別待確認）'
+    if re.search(r'學生組|學生參賽|大專校院',text): return '資格待確認'
+    if re.search(r'參賽企業|限企業|公司法人|需具公司登記',text): return '不適合'
     return '資格待確認'
 
 def parse_deadline(text):
@@ -134,8 +140,9 @@ def parse_deadline(text):
 def classify(title,text):
     if not CONTEST.search(title): return False
     # Listing detail pages embed unrelated recommendations: only the title can prove topicality.
-    if re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影|小論文|行銷|氫能|新詩|圖文|出題|日語',title,re.I): return False
+    if re.search(r'寵物|Pets|梗圖|攝影|短影音|微電影|小論文|行銷|氫能|新詩|圖文|出題|日語|農業|棒球',title,re.I): return False
     if '資訊應用服務創新競賽' in title: return True
+    if '智慧創新大賞' in title or '智策AI' in title: return True
     if CARE.search(title) and TECH.search(title+' '+text[:500]): return True
     return bool(re.search(r'(?:全國|大專|校園).{0,16}(?:AI|人工智慧|智慧科技).{0,16}(?:專題|創意|創新|應用|挑戰)',title,re.I))
 
@@ -155,8 +162,8 @@ def dedupe_entries(entries):
     """Collapse multiple announcements for the same edition; curated records win."""
     result={}
     for entry in entries:
-        title=re.sub(r'[\s【】「」_~｜]', '', entry['title'])
-        match=re.search(r'20\d{2}.{0,55}?(?:競賽|大賽|挑戰賽)',title)
+        title=re.sub(r'[\s【】「」_~｜・、，,（）()·]', '', entry['title'])
+        match=re.search(r'20\d{2}.{0,55}?(?:競賽|大賽|大賞|黑客松|挑戰賽)',title)
         key=match.group(0) if match else entry['url']
         previous=result.get(key)
         if previous is None or ('開放報名' in entry['title'] and '開放報名' not in previous['title'] and previous['source']==entry['source']):
