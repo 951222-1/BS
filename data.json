@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T23:32:17+08:00",
+  "updated_at": "2026-12-22T12:29:52+08:00",
   "frequency": "每月 1 日（台灣時間 08:00）",
   "entries": [
     {
@@ -21,6 +21,25 @@
       "note": "人工智慧應用、機器人創作可用智慧照護題目；報名費 NT$800，請先向主辦單位確認五專年級與組別。"
     },
     {
+      "title": "2027 智慧創新大賞（Best AI Awards）",
+      "url": "https://bestaiawards.tca.org.tw/index.php?act=article&code=detail&ids=167",
+      "source": "經濟部產業技術司・主辦官網",
+      "deadline": "2027-03-11T16:00:00+08:00",
+      "eligibility": "僅專四、專五可報學生組；專一至專三不符合",
+      "status": "資格待確認",
+      "note": "AI 應用類可提智慧照護題目。官網明定學生組須專科四年級以上；若你是專一至專三，這場不適合。"
+    },
+    {
+      "title": "HSIL Hackathon 2027 臺灣站・健康與醫療系統創新黑客松",
+      "url": "https://www.hsilhackathontaiwan.com/",
+      "source": "臺大 HEAL・主辦官網",
+      "deadline": null,
+      "deadline_date_only": "2027-03-07",
+      "eligibility": "年滿 15 歲可報；未滿 18 歲需監護人同意",
+      "status": "資格待確認",
+      "note": "AI 解決健康／醫療問題，適合智慧照護題目；免費。官網僅公布 3/7 截止日期，未標明時刻，請提早申請。"
+    },
+    {
       "title": "2026全國智慧健康照護創新創業競賽開放報名~報名時間延長至 2026/10/5~",
       "url": "https://rd.ntin.edu.tw/Front/3000/3500/News.aspx?id=Tcnx67x3qlU=&Sn=2405",
       "source": "臺南護專",
@@ -37,13 +56,31 @@
       "eligibility": "資格待確認",
       "status": "已截止",
       "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
+    },
+    {
+      "title": "智慧創新大賞 Best AI Awards",
+      "url": "https://bestaiawards.tca.org.tw/index.php",
+      "source": "經濟部智慧創新大賞",
+      "deadline": null,
+      "eligibility": "五專四至五年級",
+      "status": "期限待確認",
+      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
+    },
+    {
+      "title": "智策AI：2026資策會AI創新實戰大賽徵件至10/11止，大獎等你來拿喔！",
+      "url": "https://ideas-dtri.iii.org.tw/%e6%b4%bb%e5%8b%95%e8%b3%87%e8%a8%8a/ai-13/",
+      "source": "資策會數轉院",
+      "deadline": null,
+      "eligibility": "資格待確認",
+      "status": "期限待確認",
+      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
     }
   ],
   "sources": {
     "獎金獵人": {
-      "checked": 4,
+      "checked": 6,
       "failed": [],
-      "candidates": 7
+      "candidates": 1
     },
     "數位發展部": {
       "checked": 2,
@@ -74,6 +111,31 @@
       "checked": 1,
       "failed": [],
       "candidates": 6
+    },
+    "經濟部產業技術司": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 1
+    },
+    "經濟部智慧創新大賞": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 3
+    },
+    "資策會數轉院": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 1
+    },
+    "資策會 iEvents": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 0
+    },
+    "總統盃黑客松": {
+      "checked": 1,
+      "failed": [],
+      "candidates": 0
     }
   }
 }
