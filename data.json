@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:29:52+08:00",
+  "updated_at": "2026-12-22T12:34:44+08:00",
   "frequency": "每月 1 日（台灣時間 08:00）",
   "entries": [
     {
@@ -56,31 +56,13 @@
       "eligibility": "資格待確認",
       "status": "已截止",
       "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
-    },
-    {
-      "title": "智慧創新大賞 Best AI Awards",
-      "url": "https://bestaiawards.tca.org.tw/index.php",
-      "source": "經濟部智慧創新大賞",
-      "deadline": null,
-      "eligibility": "五專四至五年級",
-      "status": "期限待確認",
-      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
-    },
-    {
-      "title": "智策AI：2026資策會AI創新實戰大賽徵件至10/11止，大獎等你來拿喔！",
-      "url": "https://ideas-dtri.iii.org.tw/%e6%b4%bb%e5%8b%95%e8%b3%87%e8%a8%8a/ai-13/",
-      "source": "資策會數轉院",
-      "deadline": null,
-      "eligibility": "資格待確認",
-      "status": "期限待確認",
-      "note": "依主辦單位簡章確認長照主題、組別與報名條件。"
     }
   ],
   "sources": {
     "獎金獵人": {
       "checked": 6,
       "failed": [],
-      "candidates": 1
+      "candidates": 9
     },
     "數位發展部": {
       "checked": 2,
